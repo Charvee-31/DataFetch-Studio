@@ -1,0 +1,20 @@
+name: tmdb
+base_url: https://api.themoviedb.org/3/movie/top_rated
+auth_type: params #two types params or headers
+auth_key_name: api_key #what the api calls the key
+pagination:
+  style: page_number # tells our code WHICH pagination logic to use
+  param_name: page  # the exact word this API uses (?page= vs ?p= vs ?pageNum=)
+  max_pages: 20 # how many pages to fetch (safety limit so you don't loop forever)
+data_key: results        # where the actual data lives in the response
+columns:
+  - id
+  - title
+  - original_language
+  - overview
+  - popularity
+  - release_date
+  - vote_average
+  - vote_count
+
+dedup_key: id #deduplication key, key uniquely identifying a row incase of duplication of rows due to multiple params

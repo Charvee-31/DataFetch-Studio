@@ -1,0 +1,35 @@
+name: newsapi
+base_url: https://newsapi.org/v2/top-headlines
+auth_type: params
+auth_key_name: apiKey
+data_key: articles
+
+default_params:
+  language: en               #always sent with every req
+  pageSize: 20
+
+optional_params:
+  - country
+  - category
+  - q                       #search query
+
+pagination:
+  style: page_number
+  param_name: page
+  max_pages: 5
+
+columns:
+  - author
+  - title
+  - description
+  - url
+  - publishedAt
+
+nested_fields:
+  source: #the key that contains nested dict             
+    - id
+    - name
+# this tells parser: "inside source{} extract id and name as separate columns"
+# final columns will be: title, description, url, publishedAt, source_id, source_name
+
+dedup_key: url #deduplication key, key uniquely identifying a row
